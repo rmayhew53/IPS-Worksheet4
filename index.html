@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Playground 4</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .section-title {
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .code-area {
+            background-color: #1f2937;
+            color: #f9fafb;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            min-height: 150px;
+        }
+        .console-area {
+            background-color: #000000;
+            color: #00ff00;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            min-height: 100px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+        }
+        .btn {
+            background-color: #4f46e5;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #4338ca;
+        }
+    </style>
+</head>
+<body class="p-4">
+
+<div class="container space-y-8">
+    <h1 class="text-3xl font-bold text-gray-800 text-center">Python Playground 4</h1>
+    <p class="text-center text-gray-600">
+        This playground focuses on <b>independent events</b>. These are events where the outcome of one has no effect on the outcome of the other. For example, flipping a coin and then rolling a die are independent events. To find the probability of both happening, you multiply their individual probabilities:
+    </p>
+    <p class="text-center font-bold text-gray-800 text-xl">
+        P(A and B) = P(A) * P(B)
+    </p>
+
+    <!-- Part A: Theoretical Probability (Fill in the blanks) -->
+    <div class="space-y-4">
+        <h2 class="text-xl font-semibold section-title">Part A: Game of Two</h2>
+        <p class="text-gray-700">
+            A game requires you to roll a 6 on a single die and then get heads on a coin flip. These are independent events. Fill in the variables below to calculate the theoretical probability of winning this game.
+        </p>
+        <textarea id="codeEditorA" class="w-full h-40 resize-none text-sm leading-relaxed p-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-gray-900 text-gray-100" spellcheck="false"># Part A: Game of Two
+# Probability of rolling a 6 on a die
+prob_die_6 = 1/6
+
+# Probability of flipping heads on a coin
+prob_coin_heads = 1/2
+
+# To find the probability of both events happening, you multiply them.
+total_probability = prob_die_6 * prob_coin_heads
+
+# Print the final result
+print("The theoretical probability of winning the game is:", total_probability)
+        </textarea>
+        <div class="text-center">
+            <button onclick="runPart('A')" class="btn">Run</button>
+        </div>
+    </div>
+
+    <!-- Part B: Simulation with "and" (Create from scratch) -->
+    <div class="space-y-4">
+        <h2 class="text-xl font-semibold section-title">Part B: Simulating the Game</h2>
+        <p class="text-gray-700">
+            Now, let's write a script to simulate the same game. You'll need to use the `random` module to simulate both the die roll and the coin flip. Then, use an `if` statement with the `and` keyword to check if both winning conditions are met.
+        </p>
+        <textarea id="codeEditorB" class="w-full h-40 resize-none text-sm leading-relaxed p-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-gray-900 text-gray-100" spellcheck="false"># Part B: Your code here
+import random
+
+# Simulate the die roll (1 to 6)
+roll = random.randint(1, 6)
+
+# Simulate the coin flip ('Heads' or 'Tails')
+flip = random.choice(['Heads', 'Tails'])
+
+print("You rolled a", roll, "and flipped", flip)
+
+# Use an if statement with 'and' to check for a win.
+# Your code here...
+        </textarea>
+        <div class="text-center">
+            <button onclick="runPart('B')" class="btn">Run</button>
+        </div>
+    </div>
+    
+    <!-- Part C: Another Word Problem (Create from scratch) -->
+    <div class="space-y-4">
+        <h2 class="text-xl font-semibold section-title">Part C: The Marble Challenge</h2>
+        <p class="text-gray-700">
+            A bag contains 3 red, 4 blue, and 5 green marbles. You want to simulate drawing a marble, noting its color, and then putting it back. You repeat this process a second time. Write a script that simulates drawing a red marble, and then drawing a green marble. Print "You Win!" if both events happen, and "You Lose." otherwise.
+        </p>
+        <textarea id="codeEditorC" class="w-full h-40 resize-none text-sm leading-relaxed p-4 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 bg-gray-900 text-gray-100" spellcheck="false"># Part C: Your code here
+import random
+
+# Hint: You'll need a list to represent the marbles in the bag.
+# Then, you'll need to make two separate "draws" from that list.
+        </textarea>
+        <div class="text-center">
+            <button onclick="runPart('C')" class="btn">Run</button>
+        </div>
+    </div>
+
+    <!-- Console Output Section -->
+    <div class="space-y-4">
+        <h2 class="text-xl font-semibold section-title">Console Output</h2>
+        <div id="outputConsole" class="console-area text-xs">
+            Your code output will appear here.
+        </div>
+    </div>
+</div>
+
+<script>
+    // This is the core JavaScript function that will run the code based on the part selected.
+    window.runPart = function(partId) {
+        const outputConsole = document.getElementById('outputConsole');
+        outputConsole.textContent = 'Running...\n'; // Clear previous output and show a loading message
+        
+        // A helper function to print messages to the console
+        const print = (message) => {
+            outputConsole.textContent += message + '\n';
+        };
+
+        switch(partId) {
+            case 'A':
+                const codeA = document.getElementById('codeEditorA').value;
+                try {
+                    // Check for key variables and evaluate the calculation
+                    const probDie = codeA.match(/prob_die_6\s*=\s*([.\d\/]+)/);
+                    const probCoin = codeA.match(/prob_coin_heads\s*=\s*([.\d\/]+)/);
+                    const totalProb = codeA.match(/total_probability\s*=\s*([.\d\s\*]+)/);
+                    
+                    if (probDie && probCoin && totalProb) {
+                        const dieVal = eval(probDie[1]);
+                        const coinVal = eval(probCoin[1]);
+                        const finalVal = eval(totalProb[1]);
+                        
+                        if (dieVal === 1/6 && coinVal === 1/2 && finalVal === (1/6 * 1/2)) {
+                            print(`The theoretical probability of winning the game is: ${finalVal.toFixed(4)}`);
+                            print("Great! Your calculation is correct.");
+                        } else {
+                            print("Your calculation seems to be incorrect. Double check your multiplication.");
+                        }
+                    } else {
+                        print("Please ensure all variables are defined and the final calculation is completed.");
+                    }
+                } catch (e) {
+                    print("Error: There's an issue with your code's syntax.");
+                }
+                break;
+
+            case 'B':
+                const codeB = document.getElementById('codeEditorB').value;
+                // We'll simulate the Python behavior in JavaScript for a self-contained environment.
+                const roll = Math.floor(Math.random() * 6) + 1;
+                const flip = (Math.random() < 0.5) ? 'Heads' : 'Tails';
+                
+                print(`You rolled a ${roll} and flipped ${flip}`);
+
+                // Simple check to see if the student has the correct conditional logic
+                if (codeB.includes('roll == 6 and flip == "Heads"')) {
+                    if (roll === 6 && flip === 'Heads') {
+                        print("You Win!");
+                    } else {
+                        print("You Lose.");
+                    }
+                } else {
+                    print("Error: Your `if` statement condition doesn't seem to be correct. Make sure to check for `roll == 6 and flip == \"Heads\"`");
+                }
+                break;
+
+            case 'C':
+                const codeC = document.getElementById('codeEditorC').value;
+                try {
+                    // This is a simplified simulation of the Python logic.
+                    const marbles = ['red', 'red', 'red', 'blue', 'blue', 'blue', 'blue', 'green', 'green', 'green', 'green', 'green'];
+                    const draw1 = marbles[Math.floor(Math.random() * marbles.length)];
+                    const draw2 = marbles[Math.floor(Math.random() * marbles.length)];
+
+                    print(`You drew a ${draw1} marble and then a ${draw2} marble.`);
+
+                    // Check for the student's expected logic
+                    if (codeC.includes('draw1 == "red" and draw2 == "green"')) {
+                         if (draw1 === 'red' && draw2 === 'green') {
+                            print("You Win!");
+                        } else {
+                            print("You Lose.");
+                        }
+                    } else {
+                        print("Error: Your `if` statement is not checking for the correct outcome. You should check for `draw1 == \"red\" and draw2 == \"green\"`");
+                    }
+
+                } catch (e) {
+                    print(`An error occurred. Please check your code. Error: ${e.message}`);
+                }
+                break;
+
+            default:
+                print("Invalid part selected.");
+                break;
+        }
+    };
+</script>
+</body>
+</html>
